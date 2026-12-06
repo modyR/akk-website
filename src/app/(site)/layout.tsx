@@ -1,8 +1,8 @@
 import { SiteChrome } from "@/components/site/SiteChrome";
 import { getFooterData, getNavLinks, getSiteBranding } from "@/lib/data";
 
-/** Always read latest CMS content from MongoDB (no static page cache). */
-export const dynamic = "force-dynamic";
+/** ISR: cached for 1h; the dashboard calls /api/revalidate on every save for instant updates. */
+export const revalidate = 3600;
 
 export default async function SiteLayout({
   children,
