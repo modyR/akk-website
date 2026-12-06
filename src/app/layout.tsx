@@ -1,9 +1,14 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import JsonLd from "@/components/JsonLd";
+import { SITE_URL } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } },
+  twitter: { card: "summary_large_image" },
   title: "AKKAWI for Interior, Lighting & Furniture Design & Execution",
   description:
     "AKKAWI for Architectural, Interior, Lighting and Furniture Design. Specialized in Home Decoration.",
@@ -28,7 +33,7 @@ export default function RootLayout({
           rel="stylesheet"
         />
       </head>
-      <body className="min-h-screen antialiased">{children}</body>
+      <body className="min-h-screen antialiased"><JsonLd />{children}</body>
     </html>
   );
 }

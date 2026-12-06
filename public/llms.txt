@@ -1,0 +1,19 @@
+# AKKAWI Design & Build
+
+> AKKAWI provides architectural, interior, lighting and furniture design and execution, specialized in home decoration and commercial interiors.
+
+## Pages
+- [Home](https://akkawidesignbuild.com/)
+- [About us](https://akkawidesignbuild.com/about-us)
+- [Services](https://akkawidesignbuild.com/services)
+- [Projects](https://akkawidesignbuild.com/projects)
+- [Designs](https://akkawidesignbuild.com/designs)
+- [Kitchens](https://akkawidesignbuild.com/kitchens)
+- [Bedrooms](https://akkawidesignbuild.com/bedrooms)
+- [Bathrooms](https://akkawidesignbuild.com/bathrooms)
+- [Living rooms](https://akkawidesignbuild.com/living-rooms)
+- [Offices](https://akkawidesignbuild.com/offices)
+- [Retail](https://akkawidesignbuild.com/retail)
+- [Restaurants](https://akkawidesignbuild.com/restaurants)
+- [Careers](https://akkawidesignbuild.com/careers)
+- [Contact us](https://akkawidesignbuild.com/contact-us)
