@@ -1,0 +1,195 @@
+@import "tailwindcss";
+
+/* AKKAWI luxury design tokens — teal + warm gold, generous whitespace */
+@theme inline {
+  /* Brand */
+  --color-primary: #68ccd1;
+  --color-primary-hover: #53b8be;
+  --color-accent: #c9a96e;
+  --color-accent-muted: #d4bc8c;
+  --color-accent-deep: #a88652;
+  --color-gold: #c9a96e;
+  --color-gold-light: #e8dcc4;
+  --color-dark: #1a1a1a;
+  --color-light: #f8f8f8;
+  --color-muted: #666666;
+  --color-border: rgb(0 0 0 / 0.08);
+
+  /* Typography */
+  --font-sans: "Lato", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Source Sans 3", "Source Sans Pro", ui-sans-serif, system-ui,
+    sans-serif;
+
+  /* Spacing — one rhythm for all marketing sections */
+  --spacing-section: 5rem;
+  --spacing-section-lg: 7.5rem;
+  --spacing-gutter: 1rem;
+
+  /* Motion (used with transition-[var(--ease-luxury)] etc.) */
+  --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 200ms;
+  --duration-normal: 450ms;
+  --duration-slow: 700ms;
+
+  /* Depth */
+  --shadow-nav: 0 1px 0 rgb(0 0 0 / 0.06), 0 12px 40px rgb(0 0 0 / 0.04);
+  --shadow-card: 0 4px 24px rgb(0 0 0 / 0.06);
+  --shadow-card-hover: 0 20px 48px rgb(0 0 0 / 0.1);
+  --shadow-fab: 0 8px 32px rgb(37 211 102 / 0.35);
+  --radius-card: 2px;
+  --radius-fab: 9999px;
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    border-color: var(--color-border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    color: var(--color-dark);
+    background: #ffffff;
+    letter-spacing: 0.01em;
+  }
+
+  ::selection {
+    background: color-mix(in srgb, var(--color-primary) 28%, transparent);
+    color: var(--color-dark);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 3px;
+  }
+}
+
+@layer utilities {
+  .container-site {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6;
+  }
+
+  .section-y {
+    padding-block: var(--spacing-section);
+  }
+
+  @media (min-width: 768px) {
+    .section-y {
+      padding-block: var(--spacing-section-lg);
+    }
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .shadow-nav {
+    box-shadow: var(--shadow-nav);
+  }
+
+  .shadow-card {
+    box-shadow: var(--shadow-card);
+  }
+
+  .shadow-card-hover {
+    box-shadow: var(--shadow-card-hover);
+  }
+
+  .transition-luxury {
+    transition-duration: var(--duration-normal);
+    transition-timing-function: var(--ease-luxury);
+  }
+
+  .scrollbar-none {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+
+  .bg-gradient-gold-rule {
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      var(--color-accent) 50%,
+      transparent 100%
+    );
+  }
+
+  .nav-link-underline {
+    position: relative;
+  }
+
+  .nav-link-underline::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -0.35rem;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      var(--color-accent),
+      transparent
+    );
+    opacity: 0;
+    transform: scaleX(0.6);
+    transition:
+      opacity var(--duration-fast) var(--ease-luxury),
+      transform var(--duration-normal) var(--ease-luxury);
+  }
+
+  .nav-link-underline:hover::after {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+
+  /* Brand logo carousel — infinite marquee */
+  @keyframes brand-marquee-left {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  @keyframes brand-marquee-right {
+    from {
+      transform: translateX(-50%);
+    }
+    to {
+      transform: translateX(0);
+    }
+  }
+
+  .brand-marquee-left {
+    animation: brand-marquee-left linear infinite;
+  }
+
+  .brand-marquee-right {
+    animation: brand-marquee-right linear infinite;
+  }
+
+  .brand-marquee:hover .brand-marquee-track {
+    animation-play-state: paused;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .brand-marquee-left,
+    .brand-marquee-right {
+      animation: none;
+    }
+  }
+}

@@ -1,0 +1,195 @@
+// Single source of truth — keep in sync with dashk/prisma/schema.prisma
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mongodb"
+  url      = env("DATABASE_URL")
+}
+
+// ─── Hero Section ────────────────────────────────────────────────
+model Hero {
+  id          String   @id @default(auto()) @map("_id") @db.ObjectId
+  heading     String
+  subtitle    String
+  highlights  String[]
+  stats       Json
+  image       String
+  ctaText1    String   @default("Explore Our Services")
+  ctaLink1    String   @default("#services")
+  ctaText2    String   @default("Contact Us")
+  ctaLink2    String   @default("#contact")
+}
+
+model CompanyProfile {
+  id           String @id @default(auto()) @map("_id") @db.ObjectId
+  sectionLabel String @default("Company Profile")
+  heading      String @default("Who We Are & Where We're Going.")
+  pillar1Title String @default("Our Vision")
+  pillar1Text  String
+  pillar2Title String @default("Our Mission")
+  pillar2Text  String
+  pillar3Title String @default("Our Promise")
+  pillar3Text  String
+}
+
+model About {
+  id           String @id @default(auto()) @map("_id") @db.ObjectId
+  sectionLabel String @default("About Us")
+  heading      String @default("NBS — Nexus Business Solutions.")
+  paragraph1   String
+  paragraph2   String
+  paragraph3   String
+  ctaText      String @default("Explore Our Services")
+  ctaLink      String @default("#services")
+  stats        Json
+  image        String
+  videoUrl     String @default("")
+}
+
+model ValueProposition {
+  id           String @id @default(auto()) @map("_id") @db.ObjectId
+  sectionLabel String @default("Our Value Proposition")
+  heading      String @default("Empowering Businesses.")
+  painPoints   Json
+}
+
+model Services {
+  id           String @id @default(auto()) @map("_id") @db.ObjectId
+  sectionLabel String @default("Our Core Services")
+  heading      String @default("Solutions to Transform Your Business.")
+  items        Json
+}
+
+model Expertise {
+  id              String   @id @default(auto()) @map("_id") @db.ObjectId
+  sectionLabel    String   @default("What We Bring")
+  heading         String   @default("Additional Expertise & Tools.")
+  tools           Json
+  odooHeading     String   @default("Digital Transformation Powered by Odoo.")
+  odooDescription String
+  odooServices    String[]
+}
+
+model Industries {
+  id             String   @id @default(auto()) @map("_id") @db.ObjectId
+  sectionLabel   String   @default("Proud Projects")
+  heading        String   @default("Breaking Boundaries, Building Dreams.")
+  subtitle       String
+  spotlightTitle String   @default("FMCG, Beauty & Cosmetics.")
+  spotlightDesc  String
+  spotlightImage String
+  fmcgServices   String[]
+  items          Json
+}
+
+model WhyNBS {
+  id              String @id @default(auto()) @map("_id") @db.ObjectId
+  sectionLabel    String @default("Our Difference")
+  heading         String @default("Why Choose NBS?")
+  differentiators Json
+  counters        Json
+  bgImage         String @default("")
+}
+
+model SiteSettings {
+  id         String @id @default(auto()) @map("_id") @db.ObjectId
+  visibility Json
+}
+
+model LeadSubmission {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  fullName  String
+  email     String
+  phone     String
+  company   String   @default("")
+  message   String   @default("")
+  createdAt DateTime @default(now())
+}
+
+model ContactSection {
+  id         String @id @default(auto()) @map("_id") @db.ObjectId
+  ctaHeading String @default("Let's Build the Future Together.")
+  ctaText    String
+  ctaButton  String @default("Get Started Now")
+  contacts   Json
+  locations  Json
+  footerText String
+}
+
+model Testimonial {
+  id     String @id @default(auto()) @map("_id") @db.ObjectId
+  quote  String
+  author String
+  order  Int    @default(0)
+}
+
+model WhyChooseFeature {
+  id    String @id @default(auto()) @map("_id") @db.ObjectId
+  title String
+  desc  String
+  order Int    @default(0)
+}
+
+model GalleryCategory {
+  id    String @id @default(auto()) @map("_id") @db.ObjectId
+  label String
+  slug  String @unique
+  href  String
+  image String
+  desc  String @default("")
+  cta   String @default("View more")
+  type  String @default("residential")
+  order Int    @default(0)
+}
+
+model GalleryImage {
+  id    String @id @default(auto()) @map("_id") @db.ObjectId
+  slug  String
+  url   String
+  label String @default("")
+  order Int    @default(0)
+}
+
+model DesignService {
+  id          String @id @default(auto()) @map("_id") @db.ObjectId
+  title       String
+  description String
+  image       String
+  order       Int    @default(0)
+}
+
+model ProcessStep {
+  id    String @id @default(auto()) @map("_id") @db.ObjectId
+  step  String
+  text  String
+  order Int    @default(0)
+}
+
+model ContractingService {
+  id          String @id @default(auto()) @map("_id") @db.ObjectId
+  title       String
+  description String
+  order       Int    @default(0)
+}
+
+model Career {
+  id       String  @id @default(auto()) @map("_id") @db.ObjectId
+  jobTitle String
+  content  String
+  active   Boolean @default(true)
+}
+
+model BrandPartner {
+  id    String @id @default(auto()) @map("_id") @db.ObjectId
+  name  String @default("")
+  image String
+  order Int    @default(0)
+}
+
+model SiteContent {
+  id    String @id @default(auto()) @map("_id") @db.ObjectId
+  key   String @unique
+  value String
+}
